@@ -1,0 +1,127 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter',sans-serif;
+}
+
+/* Background image with blur */
+
+body{
+padding:40px;
+min-height:100vh;
+position:relative;
+}
+
+/* blurred image */
+
+body::before{
+content:"";
+position:fixed;
+top:-5%;
+left:-5%;
+right:-5%;
+bottom:-5%;
+background:url("college.jpg") no-repeat center center;
+background-size:cover;
+filter:blur(6px);
+z-index:-2;
+}
+
+/* dark overlay */
+
+body::after{
+content:"";
+position:fixed;
+inset:0;
+background:rgba(0,0,0,0.45);
+z-index:-1;
+}
+
+.app-header{
+text-align:center;
+margin-bottom:36px;
+}
+
+.app-header h1{
+font-size:2rem;
+font-weight:700;
+color:white;
+text-shadow:0 2px 12px rgba(0,0,0,0.7);
+margin-bottom:6px;
+}
+
+.app-header p{
+color:rgba(255,255,255,0.85);
+font-size:0.95rem;
+}
+
+.panel{
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(16px);
+border:1px solid rgba(255,255,255,0.3);
+padding:32px;
+border-radius:16px;
+box-shadow:0 8px 32px rgba(0,0,0,0.3);
+color:white;
+}
+
+.form{
+display:flex;
+flex-direction:column;
+gap:14px;
+}
+
+.input-group{
+display:flex;
+flex-direction:column;
+gap:6px;
+}
+
+.input-group label{
+font-size:0.9rem;
+font-weight:600;
+}
+
+input,textarea{
+padding:10px;
+border-radius:6px;
+border:1px solid #ccc;
+outline:none;
+}
+
+input:focus,textarea:focus{
+border-color:#007bff;
+box-shadow:0 0 0 3px rgba(0,123,255,0.2);
+}
+
+textarea{
+min-height:90px;
+resize:vertical;
+}
+
+button{
+padding:10px;
+border:none;
+background:#007bff;
+color:white;
+border-radius:6px;
+cursor:pointer;
+font-weight:600;
+transition:0.2s;
+}
+
+button:hover{
+background:#0056b3;
+transform:translateY(-1px);
+}
+
+.success-msg{
+display:none;
+margin-top:15px;
+padding:12px;
+background:#22c55e;
+color:white;
+border-radius:6px;
+text-align:center;
+}

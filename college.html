@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Complaint Management System</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter',sans-serif;
+}
+
+/* Page layout */
+
+body{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+padding:40px;
+position:relative;
+}
+
+/* Background image blur */
+
+body::before{
+content:"";
+position:fixed;
+top:-5%;
+left:-5%;
+right:-5%;
+bottom:-5%;
+background:url("background.png") no-repeat center center;
+background-size:cover;
+filter:blur(6px);
+z-index:-2;
+}
+
+/* Dark overlay */
+
+body::after{
+content:"";
+position:fixed;
+inset:0;
+background:rgba(0,0,0,0.45);
+z-index:-1;
+}
+
+/* Header */
+
+.app-header{
+text-align:center;
+margin-bottom:40px;
+}
+
+.app-header h1{
+font-size:3rem;
+font-weight:700;
+color:white;
+text-shadow:0 3px 14px rgba(0,0,0,0.8);
+margin-bottom:10px;
+}
+
+.app-header p{
+color:rgba(255,255,255,0.9);
+font-size:1.2rem;
+}
+
+/* Main content */
+
+.main-content{
+display:flex;
+justify-content:center;
+align-items:center;
+width:100%;
+}
+
+/* Glass panel */
+
+.panel{
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(16px);
+border:1px solid rgba(255,255,255,0.3);
+padding:32px;
+border-radius:16px;
+box-shadow:0 8px 32px rgba(0,0,0,0.3);
+color:white;
+width:100%;
+max-width:600px;
+}
+
+/* Form */
+
+.form{
+display:flex;
+flex-direction:column;
+gap:14px;
+}
+
+.form-container h2{
+font-size:1.8rem;
+margin-bottom:15px;
+font-weight:600;
+}
+
+.input-group{
+display:flex;
+flex-direction:column;
+gap:6px;
+}
+
+.input-group label{
+font-size:0.95rem;
+font-weight:600;
+}
+
+input,textarea{
+padding:10px;
+border-radius:6px;
+border:1px solid #ccc;
+outline:none;
+}
+
+input:focus,textarea:focus{
+border-color:#007bff;
+box-shadow:0 0 0 3px rgba(0,123,255,0.2);
+}
+
+textarea{
+min-height:90px;
+resize:vertical;
+}
+
+/* Button */
+
+button{
+padding:12px;
+border:none;
+background:#007bff;
+color:white;
+border-radius:6px;
+cursor:pointer;
+font-weight:600;
+transition:0.2s;
+}
+
+button:hover{
+background:#0056b3;
+transform:translateY(-1px);
+}
+
+/* Success message */
+
+.success-msg{
+display:none;
+margin-top:15px;
+padding:12px;
+background:#22c55e;
+color:white;
+border-radius:6px;
+text-align:center;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="app-container">
+
+<header class="app-header">
+<h1>Complaint Management System</h1>
+<p>Report issues and manage campus operations</p>
+<p>CHINTHA TEJA | 234E1A33C6</p>
+</header>
+
+<div class="main-content">
+
+<div class="form-container panel">
+
+<h2>Submit a Complaint</h2>
+
+<div class="form">
+
+<div class="input-group">
+<label>Your Name</label>
+<input type="text" id="name" placeholder="E.g. Chintha Teja">
+</div>
+
+<div class="input-group">
+<label>Complaint Title</label>
+<input type="text" id="title" placeholder="Brief summary of the issue">
+</div>
+
+<div class="input-group">
+<label>Complaint Description</label>
+<textarea id="description" placeholder="Describe the issue"></textarea>
+</div>
+
+<button onclick="addComplaint()">Submit Complaint</button>
+
+</div>
+
+<div id="successMsg" class="success-msg">
+Complaint submitted successfully!
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.11.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore-compat.js"></script>
+
+<script src="app.js"></script>
+
+</body>
+</html>
